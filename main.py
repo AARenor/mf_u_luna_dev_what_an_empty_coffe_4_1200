@@ -1,0 +1,21 @@
+import os
+import sys
+from pathlib import Path
+
+TEXT = "3 PM. I’m empty. Your afternoon face is scaring the stapler. Coffee, please."
+
+
+def output_dir() -> Path:
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output")))
+
+
+def main() -> None:
+    assert 1 <= len(TEXT) <= 280
+    folder = output_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "entry.txt").write_bytes(TEXT.encode("utf-8"))
+    print(len(TEXT), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
